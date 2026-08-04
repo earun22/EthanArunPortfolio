@@ -1,69 +1,105 @@
-import Image from "next/image";
+import Link from "next/link";
+import AnimatedSection from "@/components/AnimatedSection";
+import OrganicShape from "@/components/OrganicShape";
+import ProjectCard from "@/components/ProjectCard";
+import { experience, personalInfo, projects } from "@/lib/data";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="relative overflow-hidden px-6 pt-20 pb-28 sm:pt-28 sm:pb-36">
+        <OrganicShape color="gold" size={520} className="absolute -left-40 -top-32" />
+        <OrganicShape color="green" size={420} className="absolute -right-32 top-40" />
+
+        <div className="relative mx-auto max-w-4xl">
+          <AnimatedSection>
+            <p className="text-sm uppercase tracking-[0.2em] text-gold">{personalInfo.title}</p>
+          </AnimatedSection>
+          <AnimatedSection delay={0.08}>
+            <h1 className="mt-4 font-serif text-5xl leading-[1.05] text-foreground text-balance sm:text-6xl md:text-7xl">
+              {personalInfo.name}
+            </h1>
+          </AnimatedSection>
+          <AnimatedSection delay={0.16}>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-muted">
+              {personalInfo.tagline}
+            </p>
+          </AnimatedSection>
+          <AnimatedSection delay={0.24}>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link
+                href="/projects"
+                className="rounded-full bg-gold px-6 py-3 text-sm font-medium text-background transition-all duration-200 hover:bg-gold-bright active:scale-[0.97] active:duration-100"
+              >
+                View Projects
+              </Link>
+              <a
+                href={personalInfo.resumeUrl}
+                className="rounded-full border border-border-strong px-6 py-3 text-sm font-medium text-foreground transition-all duration-200 hover:border-gold/50 hover:text-gold-bright active:scale-[0.97] active:duration-100"
+              >
+                Download Resume
+              </a>
+            </div>
+          </AnimatedSection>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="border-t border-border bg-background-alt px-6 py-16">
+        <div className="mx-auto max-w-6xl">
+          <AnimatedSection className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+            {[
+              { label: "Co-op Rotations", value: "8" },
+              { label: "Years of Experience", value: "2+" },
+              { label: "GPA", value: "3.66" },
+              { label: "Grad Date", value: "Dec '26" },
+            ].map((stat) => (
+              <div key={stat.label} className="text-center">
+                <p className="font-serif text-3xl text-gold-bright sm:text-4xl">{stat.value}</p>
+                <p className="mt-2 text-xs uppercase tracking-widest text-foreground-dim">{stat.label}</p>
+              </div>
+            ))}
+          </AnimatedSection>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="px-6 py-24">
+        <div className="mx-auto max-w-6xl">
+          <AnimatedSection className="mb-12 flex items-end justify-between">
+            <div>
+              <p className="text-sm uppercase tracking-widest text-gold">Selected Work</p>
+              <h2 className="mt-2 font-serif text-3xl text-foreground sm:text-4xl">Featured Projects</h2>
+            </div>
+            <Link href="/projects" className="hidden text-sm text-foreground-muted hover:text-gold-bright sm:block">
+              View all →
+            </Link>
+          </AnimatedSection>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {projects.map((project, i) => (
+              <AnimatedSection key={project.slug} delay={i * 0.1}>
+                <ProjectCard project={project} />
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-background-alt px-6 py-24">
+        <div className="mx-auto max-w-4xl">
+          <AnimatedSection>
+            <p className="text-sm uppercase tracking-widest text-gold">Currently</p>
+            <h2 className="mt-2 font-serif text-3xl text-foreground sm:text-4xl">{experience[0].role}</h2>
+            <p className="mt-3 text-foreground-muted">
+              {experience[0].company} · {experience[0].location} · {experience[0].dateRange}
+            </p>
+            <Link
+              href="/experience"
+              className="mt-6 inline-block text-sm text-gold hover:text-gold-bright"
+            >
+              See full experience →
+            </Link>
+          </AnimatedSection>
+        </div>
+      </section>
+    </>
   );
 }
